@@ -1,0 +1,34 @@
+# vidlingo configuration. Copy to config.yaml and edit, or pass --config PATH.
+# Environment variables (e.g. ${OPENAI_API_KEY}) are interpolated.
+
+api:
+  base_url: ${OPENAI_BASE_URL}
+  api_key: ${OPENAI_API_KEY}
+
+# Model routing per task. Any OpenAI-compatible model id.
+models:
+  transcription: whisper-1      # /audio/transcriptions endpoint
+  translation: gpt-4o           # chat completions
+  qa_review: gpt-4o             # second-pass quality review
+  vision_ocr: gpt-4o-mini       # fallback OCR on frames
+
+ocr:
+  tesseract_langs: [eng, vie]   # installed tesseract language packs
+  confidence_threshold: 70      # below this (0-100) escalate frame to vision_ocr
+  scene_threshold: 0.4          # ffmpeg scene-change sensitivity (0-1)
+  subtitle_band: 0.25           # bottom fraction of frame to crop for sub OCR
+
+audio:
+  sample_seconds: 30            # Stage-0 language-detection sample length
+  chunk_seconds: 600            # split long audio into ~10 min chunks
+
+qa:
+  min_score: 4                  # 1-5; retry lines scoring below this
+  max_retries: 2
+
+translate:
+  batch_size: 40                # lines per translation request
+  context_lines: 2              # neighbouring lines sent for coherence
+
+mux:
+  default_container: mkv        # mkv (subrip) or mp4 (mov_text)

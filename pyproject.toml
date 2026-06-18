@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vidlingo"
+version = "0.1.0"
+description = "Extract, translate (vi/en) and repackage video subtitles from audio, on-screen text, or existing subtitle tracks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.30",
+    "typer>=0.12",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "srt>=3.5",
+    "tenacity>=8.2",
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0",
+    "lingua-language-detector>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+vidlingo = "vidlingo.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["vidlingo*"]
